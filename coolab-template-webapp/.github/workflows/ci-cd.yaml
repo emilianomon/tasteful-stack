@@ -1,0 +1,150 @@
+name: CI/CD Pipeline
+
+on:
+  pull_request:
+    branches:
+      - release
+      - master
+  push:
+    branches:
+      - release
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  setup:
+    name: Setup
+    runs-on: ubuntu-latest
+    outputs:
+      environment: ${{ steps.environment.outputs.name }}
+    steps:
+      - name: Resolve environment
+        id: environment
+        shell: bash
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/master" ]; then
+            echo "name=Production" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.ref }}" = "refs/heads/release" ]; then
+            echo "name=Staging" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=" >> "$GITHUB_OUTPUT"
+          fi
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    needs: setup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.12.0
+      - uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version: 24.18.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+
+  type-check:
+    name: Type Check
+    runs-on: ubuntu-latest
+    needs: setup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.12.0
+      - uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version: 24.18.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ts
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: setup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.12.0
+      - uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version: 24.18.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs:
+      - setup
+      - lint
+      - type-check
+      - test
+    if: github.event_name == 'push'
+    environment: ${{ needs.setup.outputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.12.0
+      - uses: actions/setup-node@v4
+        with:
+          cache: pnpm
+          node-version: 24.18.0
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build staging
+        if: needs.setup.outputs.environment == 'Staging'
+        run: pnpm build:dev
+
+      - name: Build production
+        if: needs.setup.outputs.environment == 'Production'
+        run: pnpm build:prd
+
+      - name: Cache build
+        uses: actions/cache@v4
+        with:
+          path: dist
+          key: dist-cache-${{ github.run_id }}
+
+  # deploy:
+  #   name: Deploy
+  #   runs-on: ubuntu-latest
+  #   needs:
+  #     - setup
+  #     - build
+  #   if: github.event_name == 'push'
+  #   environment: ${{ needs.setup.outputs.environment }}
+  #   steps:
+  #     - uses: actions/checkout@v4
+
+  #     - name: Setup Fly.io
+  #       uses: superfly/flyctl-actions/setup-flyctl@master
+
+  #     - name: Restore build
+  #       uses: actions/cache@v4
+  #       with:
+  #         path: dist
+  #         key: dist-cache-${{ github.run_id }}
+
+  #     - name: Deploy staging
+  #       if: needs.setup.outputs.environment == 'Staging'
+  #       env:
+  #         FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+  #       run: flyctl deploy --wg=false --no-cache --local-only --config ./fly.io/staging/app.toml
+
+  #     - name: Deploy production
+  #       if: needs.setup.outputs.environment == 'Production'
+  #       env:
+  #         FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+  #       run: flyctl deploy --wg=false --no-cache --local-only --config ./fly.io/production/app.toml

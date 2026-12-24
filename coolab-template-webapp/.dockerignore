@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+.git
+.github
+.router
+dist-ssr
+logs
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,0 +1,14 @@
+engineStrict: true
+
+allowBuilds:
+  '@tailwindcss/oxide': true
+  esbuild: true
+
+overrides:
+  'markdown-it@<14.3.3': '^14.3.3'
+  'typedoc>minimatch': '^11.0.1'
+
+updateConfig:
+  ignoreDependencies:
+    - '@types/node'
+    - typescript

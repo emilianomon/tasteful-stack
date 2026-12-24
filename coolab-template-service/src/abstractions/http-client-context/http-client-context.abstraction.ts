@@ -1,0 +1,65 @@
+import { Context } from '@self/abstractions/context';
+import { Context as HonoContext, MiddlewareHandler } from 'hono';
+
+type BaseProperties = {
+  request: {
+    body: Record<string, unknown>;
+    headers: Record<string, string>;
+    ip?: string;
+    method: string;
+    path: string;
+    rawBody?: string;
+  };
+};
+
+export abstract class HttpClientContext<TProperties extends object> extends Context<TProperties & BaseProperties> {
+  public abstract middleware(): MiddlewareHandler;
+
+  protected async setupBaseProperties(c: HonoContext): Promise<BaseProperties> {
+    let body: Record<string, unknown> = {};
+    let rawBody: string | undefined = undefined;
+    const contentType = c.req.header('content-type');
+    const isJson = contentType
+      ? /^application\/([a-z.-]+\+)?json/.test(contentType)
+      : false;
+
+    if(isJson) {
+      let parsedBody: unknown;
+      let readFailed = false;
+
+      try {
+        parsedBody = await c.req.json();
+      } catch {
+        readFailed = true;
+      }
+
+      if(readFailed) {
+        try {
+          rawBody = await c.req.text();
+        } catch {
+          rawBody = undefined;
+        }
+      } else if(parsedBody && typeof parsedBody === 'object' && !Array.isArray(parsedBody)) {
+        body = Object.fromEntries(Object.entries(parsedBody));
+      }
+    }
+
+    const headers = c.req.header();
+    const ip = headers['cf-connecting-ip']
+      || headers['x-forwarded-for']?.split(',')[0]?.trim()
+      || headers['fly-client-ip']
+      || headers['true-client-ip']
+      || headers['x-real-ip'];
+
+    return {
+      request: {
+        body,
+        headers,
+        ip,
+        method: c.req.method,
+        path: c.req.path,
+        rawBody,
+      },
+    };
+  }
+}

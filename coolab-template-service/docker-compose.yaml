@@ -1,0 +1,19 @@
+version: '3.3'
+
+services:
+  coolab-template-service:
+    container_name: coolab-template-service
+    image: coolab-template-service
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      no_cache: true
+    ports:
+      - 8080:8080
+    networks:
+      - network_app
+    restart: unless-stopped
+
+networks:
+  network_app:
+    driver: bridge
