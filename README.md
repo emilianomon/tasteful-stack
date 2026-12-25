@@ -5,9 +5,9 @@ One place for the most relevant skills, agents, rules and templates for web apps
 ## Layout
 
 ```text
-coolab-template-webapp/     Template for web apps
-coolab-template-website/    Template for websites
-coolab-template-service/    Template for backend services
+webapp-template/            Template for web apps
+website-template/           Template for websites
+service-template/           Template for backend services
 ```
 
 Each template keeps its own agent instructions: `AGENTS.md`, `CLAUDE.md`, and the agents and skills in `.claude/` and `.codex/`. There are no instruction folders outside the templates.
@@ -18,16 +18,16 @@ Each template is a copy of the default branch of its source repository, without 
 
 | Template | Stack | Source | Commit |
 |---|---|---|---|
-| [coolab-template-webapp](./coolab-template-webapp) | Svelte 5, Vite, Tailwind CSS | [coolab-team/coolab-template-webapp](https://github.com/coolab-team/coolab-template-webapp) | `4b11451427bd7b0727847ca520b6a1375608da07` |
-| [coolab-template-website](./coolab-template-website) | SvelteKit 2, Tailwind CSS | [coolab-team/coolab-template-website](https://github.com/coolab-team/coolab-template-website) | `308196e94ed3a576eaafb3f07a37cc306b434521` |
-| [coolab-template-service](./coolab-template-service) | Node.js, Hono, PostgreSQL, Redis | [coolab-team/coolab-template-service](https://github.com/coolab-team/coolab-template-service) | `4dacf243e40a9980dddfdf99295a2e3a7bc8a107` |
+| [webapp-template](./webapp-template) | Svelte 5, Vite, Tailwind CSS | [coolab-team/coolab-template-webapp](https://github.com/coolab-team/coolab-template-webapp) | `4b11451427bd7b0727847ca520b6a1375608da07` |
+| [website-template](./website-template) | SvelteKit 2, Tailwind CSS | [coolab-team/coolab-template-website](https://github.com/coolab-team/coolab-template-website) | `308196e94ed3a576eaafb3f07a37cc306b434521` |
+| [service-template](./service-template) | Node.js, Hono, PostgreSQL, Redis | [coolab-team/coolab-template-service](https://github.com/coolab-team/coolab-template-service) | `4dacf243e40a9980dddfdf99295a2e3a7bc8a107` |
 
 ### Start a project from a template
 
 Copy the whole folder, hidden files included, then follow the template's own README:
 
 ```bash
-cp -R coolab-template-website ../my-website
+cp -R website-template ../my-website
 ```
 
 The workflows in a template's `.github/` folder run only when that folder is at the root of a repository, so they do not run here.
@@ -51,9 +51,9 @@ This repository holds only `.env.example` files.
 
 | Skill | For | Source |
 |---|---|---|
-| [motionsites-web-builder](./coolab-template-website/.claude/skills/motionsites-web-builder) | Websites: landing pages, hero sections and portfolios built from MotionSites designs | [SOURCE.md](./coolab-template-website/.claude/skills/motionsites-web-builder/SOURCE.md) |
+| [motionsites-web-builder](./website-template/.claude/skills/motionsites-web-builder) | Websites: landing pages, hero sections and portfolios built from MotionSites designs | [SOURCE.md](./website-template/.claude/skills/motionsites-web-builder/SOURCE.md) |
 
-Each skill lives inside the template it serves, in that template's skills folders. `motionsites-web-builder` is in `coolab-template-website/.claude/skills/` and `coolab-template-website/.codex/skills/`, so Claude and Codex both find it. A project copied from a template gets its skills with it.
+Each skill lives inside the template it serves, in that template's skills folders. `motionsites-web-builder` is in `website-template/.claude/skills/` and `website-template/.codex/skills/`, so Claude and Codex both find it. A project copied from a template gets its skills with it.
 
 ## Add an item
 
