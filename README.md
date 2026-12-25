@@ -16,7 +16,7 @@ Each template keeps its own agent instructions: `AGENTS.md`, `CLAUDE.md`, and th
 
 ## Templates
 
-Each template is a copy of the default branch of its source repository, without the git history.
+Each template started as a copy of the source commit below, without its git history. It has since been renamed and updated here, so it no longer matches the source.
 
 | Template | Stack | Source | Commit |
 |---|---|---|---|
@@ -66,4 +66,4 @@ Each skill lives inside the template it serves, in that template's skills folder
 
 ## Licences
 
-Third-party items keep their own licence. Check the terms before you make this repository public: the example prompts and media of the MotionSites skill may not be redistributed as a collection.
+Third-party items keep their own licence.

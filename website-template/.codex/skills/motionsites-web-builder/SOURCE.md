@@ -17,7 +17,4 @@ All files of the skill folder, unchanged, plus the `LICENSE` file from the root 
 
 ## Terms
 
-[LICENSE](./LICENSE) is the authoritative text. In short:
-
-- **Instructions, references and scripts:** MIT License, copyright (c) 2026 MotionSites.
-- **`examples/` and `media/`, with the videos and images they link to:** copyright MotionSites. You may use them to build websites with this skill, including for clients. You may not resell or redistribute them as a prompt or media collection.
+[LICENSE](./LICENSE) is the authoritative text.
