@@ -1,5 +1,5 @@
 import { LocaleService, ThemeService } from '@self/services';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 export const handle: Handle = async ({ event, resolve }) => {
   const preferences = {

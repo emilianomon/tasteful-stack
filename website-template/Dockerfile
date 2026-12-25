@@ -2,7 +2,7 @@ FROM node:24.18.0-alpine3.24 AS build
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml svelte.config.js ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 RUN corepack enable \
   && corepack prepare pnpm@11.12.0 --activate \

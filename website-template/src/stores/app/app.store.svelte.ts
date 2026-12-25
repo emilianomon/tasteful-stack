@@ -2,7 +2,7 @@ import { Store } from '@self/abstractions';
 import { LocaleService, ThemeService } from '@self/services';
 import type { Preferences, Theme } from '@self/types';
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 class AppStore extends Store<Preferences> {
 

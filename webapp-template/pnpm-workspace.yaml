@@ -6,7 +6,7 @@ allowBuilds:
 
 overrides:
   'markdown-it@<14.3.3': '^14.3.3'
-  'typedoc>minimatch': '^11.0.1'
+  'typedoc>minimatch': '^11.0.10'
 
 updateConfig:
   ignoreDependencies:
