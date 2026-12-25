@@ -1,6 +1,6 @@
 # Prompts for other builders
 
-When the user wants a prompt to paste into another AI builder, the spec **is** the deliverable. Write it in the same style as the examples: imperative, exact, ordered. Then adapt it for the tool:
+When the user wants a prompt to paste into another AI builder, the spec **is** the deliverable. Write it in the same style as the reference design: imperative, exact, ordered. Then adapt it for the tool:
 
 | Tool | Stack line to open with | Notes |
 |---|---|---|

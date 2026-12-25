@@ -1,6 +1,6 @@
 # The build spec
 
-Quality is decided here, before any code. A gallery-grade spec reads like a precise brief from a senior designer to a developer: every visible element has real values, every asset a real URL, every motion a delay, duration and easing. Aim for 600–1,200 words for a hero and 1,200–2,500 for a multi-section page. The examples you opened in step 2 are your calibration; match their density.
+Quality is decided here, before any code. A gallery-grade spec reads like a precise brief from a senior designer to a developer: every visible element has real values, every asset a real URL, every motion a delay, duration and easing. Aim for 600–1,200 words for a hero and 1,200–2,500 for a multi-section page. If you opened a design in step 2, it is your calibration; match its density.
 
 ## Precision rules
 - **No adjective stands alone.** "Cinematic", "premium" and "glassy" must be followed by the values that produce them: blur px, alpha, gradient stops, durations.
