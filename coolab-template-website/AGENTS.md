@@ -108,6 +108,12 @@ This repository is a SvelteKit website. Keep it content-first, SSR-safe, reusabl
 - Do not start a development server or perform browser QA unless the user explicitly requests it.
 - Preserve unrelated staged, unstaged, and untracked work.
 
+## Skills
+
+- Use the local `motionsites-web-builder` skill for websites, landing pages, hero sections, portfolios and redesigns built from MotionSites designs. Claude reads it from `.claude/skills/motionsites-web-builder/SKILL.md`. Codex reads it from `.codex/skills/motionsites-web-builder/SKILL.md`.
+- Follow the skill together with this file. When the skill and this file disagree, this file wins.
+- The skill comes from MotionSites. Keep its `LICENSE` and `SOURCE.md` files with it.
+
 ## Planning and delegation
 
 - Write answers and plans in English unless the user directly requests another language.

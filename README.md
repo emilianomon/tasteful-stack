@@ -8,14 +8,9 @@ One place for the most relevant skills, agents, rules and templates for web apps
 coolab-template-webapp/     Template for web apps
 coolab-template-website/    Template for websites
 coolab-template-service/    Template for backend services
-skills/websites/            Skills for websites
-skills/web-apps/            Skills for web apps
-skills/services/            Skills for backend services
-agents/                     Agent definitions
-rules/                      Rules shared between projects
 ```
 
-`skills/web-apps/`, `skills/services/`, `agents/` and `rules/` are empty for now.
+Each template keeps its own agent instructions: `AGENTS.md`, `CLAUDE.md`, and the agents and skills in `.claude/` and `.codex/`. There are no instruction folders outside the templates.
 
 ## Templates
 
@@ -56,13 +51,13 @@ This repository holds only `.env.example` files.
 
 | Skill | For | Source |
 |---|---|---|
-| [motionsites-web-builder](./skills/websites/motionsites-web-builder) | Landing pages, hero sections and portfolios built from MotionSites designs | [SOURCE.md](./skills/websites/motionsites-web-builder/SOURCE.md) |
+| [motionsites-web-builder](./coolab-template-website/.claude/skills/motionsites-web-builder) | Websites: landing pages, hero sections and portfolios built from MotionSites designs | [SOURCE.md](./coolab-template-website/.claude/skills/motionsites-web-builder/SOURCE.md) |
 
-To use a skill, copy its folder into the skills folder of your project, such as `.claude/skills/`.
+Each skill lives inside the template it serves, in that template's skills folders. `motionsites-web-builder` is in `coolab-template-website/.claude/skills/` and `coolab-template-website/.codex/skills/`, so Claude and Codex both find it. A project copied from a template gets its skills with it.
 
 ## Add an item
 
-- Give each skill its own folder, named like the `name` in its `SKILL.md`, under the kind of project it serves.
+- Give each skill its own folder, named like the `name` in its `SKILL.md`, inside the skills folders of the template it serves.
 - For anything taken from elsewhere, keep its licence file and add a `SOURCE.md` with the source, commit, author and terms.
 - Add templates and skills to the tables above.
 - Never commit secrets or `.env` files with values.
