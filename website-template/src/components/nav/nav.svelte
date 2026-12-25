@@ -120,14 +120,16 @@
     `,
     brandLink: ctw`
       flex
-      shrink-0
+      min-w-0
       items-center
       gap-2
     `,
     brandLogo: ctw`
-      h-7
+      h-5
       w-auto
-      shrink-0
+      min-w-0
+      object-contain
+      object-left
       sm:h-8
     `,
     container: ctw`
