@@ -48,6 +48,7 @@ export const router = createRouter({
 
       if(!UserStore.state.data.isAuthenticated) {
         if(authenticatedRoutePathnames.includes(normalizedPathname)) {
+          await Promise.resolve();
           await router.navigate(unauthenticatedRoutes.authentication, {
             replace: true,
             viewTransition: true,
