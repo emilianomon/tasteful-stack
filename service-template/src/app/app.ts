@@ -136,7 +136,7 @@ handler.use('*', async (c, next) => {
 
 handler.get('/', c => {
   const response = c.json({
-    message: 'Coolab Template Service',
+    message: 'Service Template',
   }, 200);
 
   return response;

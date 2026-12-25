@@ -1,6 +1,6 @@
-# coolab-template-website
+# website-template
 
-`coolab-template-website` is a reusable SvelteKit foundation for SaaS institutional websites. “Your SaaS” is neutral sample content demonstrating a responsive public shell, localized sections, light and dark themes, SEO metadata, and a deterministic service-status experience.
+`website-template` is a reusable SvelteKit foundation for SaaS institutional websites. “Your SaaS” is neutral sample content demonstrating a responsive public shell, localized sections, light and dark themes, SEO metadata, and a deterministic service-status experience.
 
 ## Included experience
 
@@ -75,7 +75,7 @@ Home-only sections stay under `src/routes/(home)`. Status calculations and prese
 
 ### Preferences
 
-The locale and theme services own the supported values and the `coolab-template-website-locale` and `coolab-template-website-theme` cookie names. The server hook exposes resolved preferences through layout data and injects an SSR-safe document language and theme. Before the page styles load, the bootstrap in `src/app.html` uses the saved theme or the operating system preference. The singleton app store preserves that resolution after hydration.
+The locale and theme services own the supported values and the `website-template-locale` and `website-template-theme` cookie names. The server hook exposes resolved preferences through layout data and injects an SSR-safe document language and theme. Before the page styles load, the bootstrap in `src/app.html` uses the saved theme or the operating system preference. The singleton app store preserves that resolution after hydration.
 
 ### Status sample
 
@@ -87,7 +87,7 @@ Replace the fixture when connecting a monitoring provider. Keep provider calls o
 
 1. Replace the `Your SaaS` identity in SEO and locale files.
 2. Set the canonical site origin in `src/consts/seo` and the external CTA in `src/consts/platform-url`.
-3. Replace the logo, favicon, and `static/coolab-template-website-social-preview.png`.
+3. Replace the logo, favicon, and `static/website-template-social-preview.png`.
 4. Replace home, navigation, footer, and status copy in all supported languages.
 5. Update stable route hrefs only when the public information architecture changes.
 6. Replace the incident fixture and service IDs with production status data.
@@ -116,7 +116,7 @@ GitHub Actions validates pull requests targeting `release` or `master`. Pushes r
 
 Before enabling deployment:
 
-1. Rename `stg-coolab-template-website` and `prd-coolab-template-website`.
+1. Rename `stg-website-template` and `prd-website-template`.
 2. Create the matching Fly applications.
 3. Configure separate `Staging` and `Production` GitHub Environments.
 4. Add a scoped `FLY_API_TOKEN` secret to each environment.

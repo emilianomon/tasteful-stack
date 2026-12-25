@@ -4,7 +4,7 @@ import type { Cookies } from '@sveltejs/kit';
 
 class LocaleService {
 
-  public readonly cookieName = 'coolab-template-website-locale';
+  public readonly cookieName = 'website-template-locale';
   public readonly fallback: LocaleCode = 'enUs';
   public readonly codes: ReadonlyArray<LocaleCode> = [
     'enUs',

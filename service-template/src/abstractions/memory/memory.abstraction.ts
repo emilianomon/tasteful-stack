@@ -4,7 +4,7 @@ import { UnknownException } from '@self/exceptions/unknown';
 import { LoggingUtil } from '@self/utils';
 import { createClient, RedisClientType } from 'redis';
 
-const keyPrefix = 'coolab-template-service';
+const keyPrefix = 'service-template';
 export type KeyPrefix = typeof keyPrefix;
 
 type UserId = string;

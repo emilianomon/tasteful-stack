@@ -21,7 +21,7 @@ Each template is a copy of the default branch of its source repository, without 
 | Template | Stack | Source | Commit |
 |---|---|---|---|
 | [webapp-template](./webapp-template) | Svelte 5, Vite, Tailwind CSS | [coolab-team/coolab-template-webapp](https://github.com/coolab-team/coolab-template-webapp) | `4b11451427bd7b0727847ca520b6a1375608da07` |
-| [website-template](./website-template) | SvelteKit 2, Tailwind CSS | [coolab-team/coolab-template-website](https://github.com/coolab-team/coolab-template-website) | `308196e94ed3a576eaafb3f07a37cc306b434521` |
+| [website-template](./website-template) | SvelteKit 3, Tailwind CSS | [coolab-team/coolab-template-website](https://github.com/coolab-team/coolab-template-website) | `308196e94ed3a576eaafb3f07a37cc306b434521` |
 | [service-template](./service-template) | Node.js, Hono, PostgreSQL, Redis | [coolab-team/coolab-template-service](https://github.com/coolab-team/coolab-template-service) | `4dacf243e40a9980dddfdf99295a2e3a7bc8a107` |
 
 ### Start a project from a template

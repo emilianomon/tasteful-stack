@@ -32,8 +32,8 @@ export const env = z.object({
     return result;
   }),
   REDIS_URL: z.string(),
-  SERVICE_NAME: z.string().default('coolab-template-service'),
+  SERVICE_NAME: z.string().default('service-template'),
 }).parse({
   ...process.env,
-  SERVICE_NAME: process.env.SERVICE_NAME || 'coolab-template-service',
+  SERVICE_NAME: process.env.SERVICE_NAME || 'service-template',
 });

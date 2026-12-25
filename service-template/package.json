@@ -1,5 +1,5 @@
 {
-  "name": "coolab-template-service",
+  "name": "service-template",
   "version": "0.1.0",
   "engines": {
     "node": "24.18.0",

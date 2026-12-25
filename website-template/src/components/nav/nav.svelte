@@ -3,7 +3,7 @@
   import X from '@lucide/svelte/icons/x';
   import { ccm } from '@packages/ccm';
   import { ctw, type CtwStyles } from '@packages/ctw';
-  import coolabTemplateWebsiteLogo from '@self/assets/coolab-template-website-logo.svg';
+  import websiteTemplateLogo from '@self/assets/website-template-logo.svg';
   import { LanguageSelector } from '@self/components/language-selector';
   import { StartNowButton } from '@self/components/start-now-button';
   import { ThemeSwitch } from '@self/components/theme-switch';
@@ -51,7 +51,7 @@
 <header class={styles.header}>
   <div class={styles.container}>
     <a href={resolve(routes.home)} class={styles.brandLink} aria-label={locale.homeAriaLabel}>
-      <img src={coolabTemplateWebsiteLogo} alt='' class={styles.brandLogo} />
+      <img src={websiteTemplateLogo} alt='' class={styles.brandLogo} />
     </a>
 
     <nav class={styles.nav} aria-label={locale.primaryAriaLabel}>

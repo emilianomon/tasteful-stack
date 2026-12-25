@@ -17,7 +17,7 @@ class UserStore extends Context {
       picture: null,
     },
     persistence: {
-      key: 'coolab-template-webapp:UserStore',
+      key: 'webapp-template:UserStore',
       lifetime: 'root',
       storage: localStorage,
     },

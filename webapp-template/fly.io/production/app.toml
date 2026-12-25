@@ -1,4 +1,4 @@
-app = "prd-coolab-template-webapp"
+app = "prd-webapp-template"
 primary_region = "iad"
 
 [[vm]]

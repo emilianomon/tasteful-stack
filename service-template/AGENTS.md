@@ -1,4 +1,4 @@
-# Coolab Template Service
+# Service Template
 
 ## Rules
 

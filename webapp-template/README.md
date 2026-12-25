@@ -1,4 +1,4 @@
-# Coolab Template Webapp
+# Webapp Template
 
 Reusable foundation for new Coolab web applications. Start from this repository when a product needs the standard application shell, frontend architecture, development tooling, generated-client boundary, and deployment setup without copying an existing product's domain code.
 
@@ -150,7 +150,7 @@ Generated contracts are intentionally absent from the template and are ignored b
 
 Workspace and member responses are mocked and session-local in `src/services/workspace`. The Workspace service owns temporary response data and returns detached results through asynchronous methods. Replace those methods with main-service operations when backend contracts exist; keep the Workspace store as the shared application-data boundary.
 
-The current persistence keys are `coolab-template-webapp:AppStore` and `coolab-template-webapp:UserStore`. Earlier template keys are not migrated.
+The current persistence keys are `webapp-template:AppStore` and `webapp-template:UserStore`. Earlier template keys are not migrated.
 
 ## Starting a new project
 
@@ -167,8 +167,8 @@ GitHub Actions runs lint, type-check, and test jobs for pull requests and pushes
 
 On pushes:
 
-- `release` builds with development values and deploys `stg-coolab-template-webapp` through the Staging GitHub Environment.
-- `master` builds with production values and deploys `prd-coolab-template-webapp` through the Production GitHub Environment.
+- `release` builds with development values and deploys `stg-webapp-template` through the Staging GitHub Environment.
+- `master` builds with production values and deploys `prd-webapp-template` through the Production GitHub Environment.
 
 Both GitHub Environments require `FLY_API_TOKEN`. Rename the Fly applications and workflow environment configuration before enabling deployments in a cloned project.
 

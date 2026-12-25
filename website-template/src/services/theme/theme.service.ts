@@ -4,7 +4,7 @@ import type { Cookies } from '@sveltejs/kit';
 
 class ThemeService {
 
-  public readonly cookieName = 'coolab-template-website-theme';
+  public readonly cookieName = 'website-template-theme';
   public readonly fallback: ThemePreference = 'system';
   private readonly themes: Array<Theme> = [
     'light',

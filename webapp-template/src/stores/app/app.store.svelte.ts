@@ -18,7 +18,7 @@ class AppStore extends Context {
         : 'light',
     },
     persistence: {
-      key: 'coolab-template-webapp:AppStore',
+      key: 'webapp-template:AppStore',
       lifetime: 'root',
       storage: localStorage,
     },

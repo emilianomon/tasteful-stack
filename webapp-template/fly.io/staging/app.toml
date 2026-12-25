@@ -1,4 +1,4 @@
-app = "stg-coolab-template-webapp"
+app = "stg-webapp-template"
 primary_region = "iad"
 
 [[vm]]

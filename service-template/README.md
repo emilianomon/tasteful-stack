@@ -1,4 +1,4 @@
-# Coolab Template Service
+# Service Template
 
 Reusable backend foundation for new Coolab services. It mirrors the Coolab Core Service architecture and includes platform authentication, user management, workspace management, workspace-member management, image processing, PostgreSQL persistence, Redis memoization, Tigris object storage, Mailgun delivery, OpenAPI documentation, and deployment tooling.
 
@@ -70,7 +70,7 @@ Docker Compose builds and starts only the application container. It does not pro
 | `pnpm lint` | Check lint rules without changing files. |
 | `pnpm lint:fix` | Apply configured lint fixes. |
 | `pnpm ts` | Run the strict TypeScript check. |
-| `pnpm db:create` | Create the local `coolab_template_service` database. |
+| `pnpm db:create` | Create the local `service_template` database. |
 | `pnpm db:clear` | Drop the local database. |
 | `pnpm db:migrate:up` | Apply pending SQL migrations. |
 | `pnpm db:migrate:down` | Roll back the latest SQL migration. |
@@ -209,8 +209,8 @@ Fly configuration is included for:
 
 | Environment | Branch | App |
 | --- | --- | --- |
-| Staging | `release` | `stg-coolab-template-service` |
-| Production | `master` | `prd-coolab-template-service` |
+| Staging | `release` | `stg-service-template` |
+| Production | `master` | `prd-service-template` |
 
 GitHub Actions installs frozen dependencies, runs TypeScript and lint checks, and deploys pushes to `release` and `master`. Configure the `FLY_API_TOKEN` secret in the matching GitHub Environments before deployment.
 

@@ -1,4 +1,4 @@
-app = "stg-coolab-template-service"
+app = "stg-service-template"
 primary_region = "iad"
 
 [[vm]]
