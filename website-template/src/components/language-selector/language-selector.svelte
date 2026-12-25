@@ -14,7 +14,7 @@
   import { cursorPointer } from '@self/styles';
   import type { LocaleCode } from '@self/types';
 
-  import { invalidateAll } from '$app/navigation';
+  import { refreshAll } from '$app/navigation';
   import { resolve } from '$app/paths';
 
   import { locale as l } from './language-selector.locale';
@@ -51,7 +51,7 @@
       }
 
       AppStore.setLocale(value);
-      await invalidateAll();
+      await refreshAll();
     } catch {
       return;
     }

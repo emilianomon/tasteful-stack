@@ -16,7 +16,7 @@
 
 | Area | Technologies |
 |---|---|
-| Application | Svelte 5, SvelteKit 2, TypeScript 6/7, Vite 8 |
+| Application | Svelte 5, SvelteKit 3, TypeScript 6/7, Vite 8 |
 | Styling | Tailwind CSS 4, shadcn-svelte, Bits UI, Lucide |
 | Quality | ESLint 10, svelte-check, native TypeScript |
 | Runtime | Node.js 24.18.0, pnpm 11.12.0, adapter-node |

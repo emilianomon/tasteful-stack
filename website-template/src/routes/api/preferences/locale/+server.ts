@@ -1,5 +1,5 @@
 import { LocaleService } from '@self/services';
-import { error, json } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 
 import type { RequestHandler } from './$types';
 
@@ -32,5 +32,5 @@ export const POST: RequestHandler = async ({ cookies, request }) => {
 
   LocaleService.write(cookies, locale);
 
-  return json({ locale });
+  return Response.json({ locale });
 };
