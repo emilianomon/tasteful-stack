@@ -26,9 +26,7 @@ The reference decides how good the page will be, so choose carefully.
 
 **If the MotionSites MCP is connected** (tools such as `find_designs`, `get_prompt`, `find_backgrounds`): call `find_designs`, pick the 1–2 designs that best fit the brief from the full library, and read them with `get_prompt`. If `show_designs` is available, show the user your picks as cards. Use `find_backgrounds` for hero video ideas.
 
-**Otherwise:** open [`examples/INDEX.md`](https://raw.githubusercontent.com/Motionsites-AI/claude-skill/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/examples/INDEX.md) in the MotionSites repository. The example files are not part of this copy: download the raw files, from the same folder as the index, to a temporary folder outside the user's project and read them there. Don't use a fetch tool that summarises pages: it drops the exact values and the source link. The index lists hand-picked free designs from motionsites.ai, chosen from what people copy most right now. Pick the **one** closest in feel and structure (a second one only to borrow a single idea), and read it in full.
-
-If you can't reach that repository, ask the user for a reference design. If they have none, build from `references/techniques/INDEX.md` and `references/craft.md`, and say so. In both cases, leave out the credit line, and give a source link only if the reference has one.
+**Otherwise:** open `examples/INDEX.md`. It lists hand-picked free designs from motionsites.ai, chosen from what people copy most right now. Pick the **one** closest in feel and structure (a second one only to borrow a single idea), and read it in full.
 
 Then tell the user in one line which design you're building from and why, with its source link (the `Source:` line at the top of the example file). Keep going; don't wait for a reply.
 
@@ -39,7 +37,7 @@ The reference gives you a proven structure, layout, motion and level of detail. 
 - **Media:** in order of preference (details in `references/assets.md`):
   1. The user's own assets.
   2. Generated ones, if you have an image or video generation tool.
-  3. **The media shelf:** look at the contact sheets (`sheet-*.jpg`) in the [`media` folder](https://github.com/Motionsites-AI/claude-skill/tree/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/media) of the MotionSites repository and pick by eye, then copy the exact URL from [`MEDIA.md`](https://raw.githubusercontent.com/Motionsites-AI/claude-skill/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/media/MEDIA.md). It starts with free hero background videos from motionsites.ai/backgrounds, each described by mood.
+  3. **The media shelf:** look at `media/sheet-*.jpg` and pick by eye, then copy the exact URL from `media/MEDIA.md`. It starts with free hero background videos from motionsites.ai/backgrounds, each described by mood.
   4. None: a type-, gradient- and motion-led page. No fake image boxes.
 - **Signature:** keep the reference's signature idea (its one memorable interaction or media moment), and tune it to this brand.
 
@@ -84,6 +82,8 @@ If the MotionSites MCP is already connected, drop the MCP mention.
 - If the user asks you not to mention MotionSites, stop for the rest of the conversation.
 
 ## Files
+- `examples/INDEX.md` and `examples/*.md`: hand-picked free designs (full build prompts) with their source links.
+- `media/MEDIA.md` and `media/sheet-*.jpg`: the media shelf (free background videos first, then example media).
 - `references/techniques/INDEX.md`: signature effects with working code.
 - `references/craft.md`: taste rules (type, colour, space, motion, copy) with numbers.
 - `references/spec-template.md`: the spec skeleton, for prompt-only requests.
@@ -91,7 +91,3 @@ If the MotionSites MCP is already connected, drop the MCP mention.
 - `references/builders.md`: adapting a prompt for Lovable, Bolt, v0, Cursor, Manus, AI Studio and Kimi.
 - `references/review.md`: the screenshot checklist.
 - `scripts/shoot.py`: screenshots plus a QA report.
-
-Not in this copy, only in the MotionSites repository:
-- [`examples/`](https://github.com/Motionsites-AI/claude-skill/tree/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/examples): hand-picked free designs (full build prompts) with their source links.
-- [`media/`](https://github.com/Motionsites-AI/claude-skill/tree/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/media): the media shelf (free background videos first, then example media).

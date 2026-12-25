@@ -5,8 +5,8 @@ Great pages are carried by their media. Choose it before you design the layout a
 ## Order of preference
 1. **The user's assets.** Ask once if the brief clearly needs them (a product photo, footage, a logo). Otherwise don't block on it.
 2. **Generate them** if you have an image or video generation tool. Use the formulas below.
-3. **The media shelf** ([`MEDIA.md`](https://raw.githubusercontent.com/Motionsites-AI/claude-skill/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/media/MEDIA.md) and the contact sheets `sheet-*.jpg` in the [`media` folder](https://github.com/Motionsites-AI/claude-skill/tree/a57e6d245ec4982fd804db5ac38711569bdfd094/plugins/motionsites-web-builder/skills/motionsites-web-builder/media) of the MotionSites repository; not part of this copy). If you can't reach it, go to option 4.
-   - Download `MEDIA.md` and the contact sheets to a temporary folder outside the user's project. Open the sheets, look at them, and pick by eye. Match:
+3. **The media shelf** (`media/MEDIA.md` + `media/sheet-*.jpg`):
+   - Open the contact sheets, look at them, and pick by eye. Match:
      - the **edge colour** to your intended page background;
      - the **subject position** to the side opposite your text;
      - the **palette** to the brand;
