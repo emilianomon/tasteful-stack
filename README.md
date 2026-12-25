@@ -1,4 +1,4 @@
-# tasteful-factory
+# tasteful-stack
 
 One place for the most relevant skills, agents, rules and templates for web apps, websites and services.
 
