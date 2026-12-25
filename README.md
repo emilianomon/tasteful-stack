@@ -1,4 +1,6 @@
-# tasteful-stack
+<p align="center"><img src=".github/assets/tastefull-stack-logo.svg" alt="tastefull stack" width="372"></p>
+
+# tastefull-stack
 
 One place for the most relevant skills, agents, rules and templates for web apps, websites and services.
 
