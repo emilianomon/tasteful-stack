@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/tastefull-stack-logo.svg" alt="tastefull stack" width="372"></p>
+<p align="center"><img src=".github/assets/tastefull-stack-logo.svg" alt="tastefull-stack" width="372"></p>
 
 # tastefull-stack
 
