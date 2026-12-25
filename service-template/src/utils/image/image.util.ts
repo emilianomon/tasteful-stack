@@ -2,9 +2,12 @@ import { BadRequestException } from '@self/exceptions/bad-request';
 import type { image } from '@self/validation/image';
 import convertHeic from 'heic-convert';
 import { imageSize } from 'image-size';
+import { findBox } from 'image-size/types/utils';
+import { View } from 'image-size/types/view';
 import sharp from 'sharp';
 import type { z } from 'zod';
 
+type Box = ReturnType<typeof findBox>;
 type SharpInstance = ReturnType<typeof sharp>;
 type SharpMetadata = Awaited<ReturnType<SharpInstance['metadata']>>;
 type ImageExtension = z.infer<ReturnType<typeof image>>['extension'];
@@ -101,7 +104,24 @@ class ImageUtil {
         });
       }
 
-      if(dimensions.width > this.maxInputPixels / dimensions.height) {
+      const view = View.from(params.buffer);
+      const metaBox: Box = findBox(view, 'meta', 0);
+      const propertiesBox: Box = metaBox && findBox(view, 'iprp', metaBox.offset + 12);
+      const containerBox: Box = propertiesBox && findBox(view, 'ipco', propertiesBox.offset + 8);
+      const containerEnd = containerBox ? containerBox.offset + containerBox.size : 0;
+      let sizeBox: Box = containerBox && findBox(view, 'ispe', containerBox.offset + 8);
+      let storedPixels = 0;
+
+      while(sizeBox && sizeBox.offset < containerEnd) {
+        const headerSize = view.u32be(sizeBox.offset) === 1 ? 16 : 8;
+        const width = view.u32be(sizeBox.offset + headerSize + 4);
+        const height = view.u32be(sizeBox.offset + headerSize + 8);
+
+        storedPixels = Math.max(storedPixels, width * height);
+        sizeBox = findBox(view, 'ispe', sizeBox.offset + sizeBox.size);
+      }
+
+      if(storedPixels > this.maxInputPixels) {
         throw new BadRequestException({
           feedback: {
             enUs: 'The HEIC image dimensions are too large.',
